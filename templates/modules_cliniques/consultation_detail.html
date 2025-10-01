@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Détail de la Consultation{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Détail de la Consultation</h2>
+        <div>
+            <a href="{% url 'modules_cliniques:consultation_list' %}" class="btn btn-secondary btn-sm">Retour à la liste</a>
+            <a href="{% url 'modules_cliniques:consultation_update' consultation.pk %}" class="btn btn-warning btn-sm">Modifier</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h5>Consultation du {{ consultation.date }} pour {{ consultation.patient }}</h5>
+        </div>
+        <div class="card-body">
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item px-0">
+                    <strong>Patient :</strong> <a href="{% url 'patients:patient_detail' consultation.patient.pk %}">{{ consultation.patient }}</a>
+                </li>
+                <li class="list-group-item px-0">
+                    <strong>Date :</strong> {{ consultation.date }}
+                </li>
+                <li class="list-group-item px-0">
+                    <strong>Médecin :</strong> {{ consultation.medecin|default:"Non spécifié" }}
+                </li>
+                <li class="list-group-item px-0">
+                    <strong>Motif :</strong>
+                    <p class="card-text">{{ consultation.motif|default:"Non spécifié" }}</p>
+                </li>
+                <li class="list-group-item px-0">
+                    <strong>Diagnostic :</strong>
+                    <p class="card-text">{{ consultation.diagnostic|default:"Non spécifié" }}</p>
+                </li>
+                <li class="list-group-item px-0">
+                    <strong>Compte Rendu :</strong>
+                    <p class="card-text" style="white-space: pre-wrap;">{{ consultation.compte_rendu|default:"Aucun compte rendu." }}</p>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

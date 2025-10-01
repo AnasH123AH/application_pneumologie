@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Formulaire Patient{% endblock %}
+{% block content %}
+<div class="container-sm mt-4">
+    <h2 class="mb-3">{{ form.instance.pk|yesno:'Modifier un patient,Ajouter un patient' }}</h2>
+    <form method="post">
+        {% csrf_token %}
+        <div class="row g-3">
+            {% for field in form %}
+            <div class="col-sm-6">
+                <div class="form-group mb-2">
+                    {{ field.label_tag }}
+                    {{ field }}
+                    {% if field.errors %}
+                        <div class="text-danger small">{{ field.errors }}</div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <button type="submit" class="btn btn-success btn-sm mt-3">Enregistrer</button>
+        <a href="{% url 'patients:patient_list' %}" class="btn btn-secondary btn-sm mt-3">Annuler</a>
+    </form>
+</div>
+{% endblock %}

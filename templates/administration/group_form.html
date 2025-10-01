@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}{% if group_obj %}Modifier{% else %}Ajouter{% endif %} un Rôle{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>{% if group_obj %}Modifier le Rôle : {{ group_obj.name }}{% else %}Ajouter un nouveau Rôle{% endif %}</h2>
+
+    <div class="card">
+        <div class="card-body">
+            <form method="post">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="id_name" class="form-label">Nom du rôle</label>
+                    {{ form.name }}
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Permissions</label>
+                    <div class="card">
+                        <div class="card-body" style="max-height: 400px; overflow-y: auto;">
+                            {% for permission in form.permissions %}
+                                <div class="form-check">
+                                    {{ permission }}
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-sm">Enregistrer</button>
+                <a href="{% url 'administration:group_list' %}" class="btn btn-secondary btn-sm">Annuler</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

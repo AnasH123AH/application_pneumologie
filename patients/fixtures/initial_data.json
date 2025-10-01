@@ -1,0 +1,41 @@
+[
+  {
+    "model": "patients.patient",
+    "pk": 1,
+    "fields": {
+      "nom": "Dubois",
+      "prenom": "Marie",
+      "date_naissance": "1965-05-20",
+      "sexe": "F",
+      "numero_dossier": "P00001",
+      "contact": "0123456789",
+      "adresse": "12 rue de la Paix, 75002 Paris"
+    }
+  },
+  {
+    "model": "patients.patient",
+    "pk": 2,
+    "fields": {
+      "nom": "Lefebvre",
+      "prenom": "Jean",
+      "date_naissance": "1958-11-10",
+      "sexe": "M",
+      "numero_dossier": "P00002",
+      "contact": "0987654321",
+      "adresse": "45 avenue des Champs-Élysées, 75008 Paris"
+    }
+  },
+  {
+    "model": "patients.patient",
+    "pk": 3,
+    "fields": {
+      "nom": "Garcia",
+      "prenom": "Isabelle",
+      "date_naissance": "1980-02-15",
+      "sexe": "F",
+      "numero_dossier": "P00003",
+      "contact": "0491234567",
+      "adresse": "8 Boulevard de la Liberté, 13001 Marseille"
+    }
+  }
+]

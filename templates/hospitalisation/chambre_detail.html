@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% block title %}Détail Chambre {{ chambre.numero }}{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Chambre {{ chambre.numero }}</h2>
+        <div>
+            <a href="{% url 'hospitalisation:chambre_list' %}" class="btn btn-secondary">Retour aux chambres</a>
+            <a href="{% url 'hospitalisation:lit_create' %}" class="btn btn-primary">Ajouter un lit</a>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Informations de la Chambre</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Numéro :</strong> {{ chambre.numero }}</p>
+                    <p><strong>Type :</strong> {{ chambre.type }}</p>
+                    <p><strong>Capacité :</strong> {{ chambre.capacite }} lits</p>
+                    <p><strong>Lits actuels :</strong> {{ lits|length }}</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Lits de la Chambre</h5>
+                </div>
+                <div class="card-body">
+                    {% if lits %}
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Numéro</th>
+                                        <th>État</th>
+                                        <th>Patient</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for lit in lits %}
+                                    <tr>
+                                        <td>{{ lit.numero }}</td>
+                                        <td>
+                                            <span class="badge bg-{% if lit.etat == 'libre' %}success{% elif lit.etat == 'occupe' %}warning{% else %}danger{% endif %}">
+                                                {{ lit.get_etat_display }}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            {% with hospitalisation_active=lit.get_current_hospitalisation %}
+                                                {% if hospitalisation_active %}
+                                                    <a href="{% url 'patients:patient_detail' hospitalisation_active.patient.pk %}">{{ hospitalisation_active.patient }}</a>
+                                                {% else %}
+                                                    <span class="text-muted">--</span>
+                                                {% endif %}
+                                            {% endwith %}
+                                        </td>
+                                        <td>
+                                            <a href="{% url 'hospitalisation:lit_change_etat' lit.pk %}" class="btn btn-sm btn-outline-primary">
+                                                Changer état
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="alert alert-info">
+                            Aucun lit dans cette chambre. <a href="{% url 'hospitalisation:lit_create' %}">Ajouter le premier lit</a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

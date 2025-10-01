@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block title %}Administration{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">Tableau de Bord de l'Administration</h2>
+
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-header">
+                    Gestion du Personnel
+                </div>
+                <div class="card-body">
+                    <p class="card-text">Il y a actuellement <strong>{{ total_personnel }}</strong> membre(s) du personnel enregistré(s).</p>
+                    <a href="{% url 'administration:personnel_list' %}" class="btn btn-primary btn-sm">Gérer le Personnel</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-header">
+                    Gestion des Comptes Utilisateurs
+                </div>
+                <div class="card-body">
+                    <p class="card-text">Il y a actuellement <strong>{{ total_users }}</strong> utilisateur(s) enregistré(s).</p>
+                    <a href="{% url 'administration:user_list' %}" class="btn btn-primary btn-sm">Gérer les Utilisateurs</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-header">
+                    Gestion des Rôles (Groupes)
+                </div>
+                <div class="card-body">
+                    <p class="card-text">Il y a actuellement <strong>{{ total_groups }}</strong> rôle(s) défini(s).</p>
+                    <a href="{% url 'administration:group_list' %}" class="btn btn-primary btn-sm">Gérer les Rôles</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-header">
+                    Administration Django
+                </div>
+                <div class="card-body">
+                    <p class="card-text">Accéder à l'interface d'administration complète de Django pour les tâches avancées.</p>
+                    <a href="{% url 'admin:index' %}" class="btn btn-secondary btn-sm">Ouvrir l'Admin</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

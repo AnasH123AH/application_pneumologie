@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Détail Dossier Oncologie{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Détail du Dossier d'Oncologie</h2>
+        <div>
+            <a href="{% url 'modules_cliniques:oncologie_list' %}" class="btn btn-secondary btn-sm">Retour à la liste</a>
+            <a href="{% url 'modules_cliniques:oncologie_update' dossier.pk %}" class="btn btn-warning btn-sm">Modifier</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h5>Dossier de {{ dossier.patient }}</h5>
+        </div>
+        <div class="card-body">
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item px-0">
+                    <strong>Patient :</strong> <a href="{% url 'patients:patient_detail' dossier.patient.pk %}">{{ dossier.patient }}</a>
+                </li>
+                <li class="list-group-item px-0">
+                    <strong>Date du Diagnostic :</strong> {{ dossier.date_diagnostic }}
+                </li>
+                <li class="list-group-item px-0">
+                    <strong>Type de Cancer :</strong> {{ dossier.type_cancer }}
+                </li>
+                <li class="list-group-item px-0">
+                    <strong>Stade :</strong> {{ dossier.stade }}
+                </li>
+                <li class="list-group-item px-0">
+                    <strong>Protocole Thérapeutique :</strong>
+                    <p class="card-text" style="white-space: pre-wrap;">{{ dossier.protocole_therapeutique|default:"Non spécifié" }}</p>
+                </li>
+                <li class="list-group-item px-0">
+                    <strong>Notes de Suivi :</strong>
+                    <p class="card-text" style="white-space: pre-wrap;">{{ dossier.notes_suivi|default:"Non spécifié" }}</p>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

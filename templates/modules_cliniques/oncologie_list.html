@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Dossiers d'Oncologie{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Dossiers d'Oncologie</h2>
+        <a href="{% url 'modules_cliniques:oncologie_create' %}" class="btn btn-primary btn-sm">Nouveau Dossier</a>
+    </div>
+
+    <div class="card">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-sm table-striped table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th class="ps-3">Patient</th>
+                            <th>Date Diagnostic</th>
+                            <th>Type de Cancer</th>
+                            <th>Stade</th>
+                            <th class="text-end pe-3">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for dossier in dossiers %}
+                        <tr>
+                            <td class="ps-3">{{ dossier.patient }}</td>
+                            <td>{{ dossier.date_diagnostic }}</td>
+                            <td>{{ dossier.type_cancer }}</td>
+                            <td>{{ dossier.stade }}</td>
+                            <td class="text-end pe-3">
+                                <a href="{% url 'modules_cliniques:oncologie_detail' dossier.pk %}" class="btn btn-info btn-sm">Voir</a>
+                                <a href="{% url 'modules_cliniques:oncologie_update' dossier.pk %}" class="btn btn-warning btn-sm">Modifier</a>
+                                <a href="{% url 'modules_cliniques:oncologie_delete' dossier.pk %}" class="btn btn-danger btn-sm">Supprimer</a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5" class="text-center py-4">Aucun dossier d'oncologie trouvé.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

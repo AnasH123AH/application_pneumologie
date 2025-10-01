@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Confirmer la Suppression{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Confirmer la Suppression</h2>
+    <p>Êtes-vous sûr de vouloir supprimer l'EFR du {{ efr.date }} pour le patient {{ efr.patient }} ?</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger btn-sm">Oui, supprimer</button>
+        <a href="{% url 'modules_cliniques:efr_detail' efr.pk %}" class="btn btn-secondary btn-sm">Annuler</a>
+    </form>
+</div>
+{% endblock %}

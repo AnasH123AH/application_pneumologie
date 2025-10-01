@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Cas d'Urgence{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Cas d'Urgence</h2>
+        <a href="{% url 'modules_cliniques:urgence_create' %}" class="btn btn-danger btn-sm">Nouveau Cas d'Urgence</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-sm table-striped">
+            <thead>
+                <tr>
+                    <th>Patient</th>
+                    <th>Date d'Admission</th>
+                    <th>Motif</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for urgence in urgences %}
+                <tr>
+                    <td>{{ urgence.patient }}</td>
+                    <td>{{ urgence.date_admission }}</td>
+                    <td>{{ urgence.motif_admission }}</td>
+                    <td>
+                        <a href="{% url 'modules_cliniques:urgence_detail' urgence.pk %}" class="btn btn-info btn-sm">Voir</a>
+                        <a href="{% url 'modules_cliniques:urgence_update' urgence.pk %}" class="btn btn-warning btn-sm">Modifier</a>
+                        <a href="{% url 'modules_cliniques:urgence_delete' urgence.pk %}" class="btn btn-danger btn-sm">Supprimer</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="text-center">Aucun cas d'urgence trouvé.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% block title %}Nouvelle Hospitalisation{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Nouvelle Hospitalisation</h2>
+        <a href="{% url 'hospitalisation:hospitalisation_list' %}" class="btn btn-secondary">Retour à la liste</a>
+    </div>
+    
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+    
+    <div class="card">
+        <div class="card-body">
+            <form method="post">
+                {% csrf_token %}
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="patient" class="form-label">Patient *</label>
+                            <select class="form-select" id="patient" name="patient" required>
+                                <option value="">Sélectionner un patient</option>
+                                {% for patient in patients %}
+                                    <option value="{{ patient.pk }}">{{ patient }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="lit" class="form-label">Lit disponible *</label>
+                            <select class="form-select" id="lit" name="lit" required>
+                                <option value="">Sélectionner un lit</option>
+                                {% for lit in lits_libres %}
+                                    <option value="{{ lit.pk }}">{{ lit }} ({{ lit.chambre }})</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="date_entree" class="form-label">Date d'entrée *</label>
+                            <input type="date" class="form-control" id="date_entree" name="date_entree" required>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="motif" class="form-label">Motif d'hospitalisation *</label>
+                            <textarea class="form-control" id="motif" name="motif" rows="3" required placeholder="Décrivez le motif de l'hospitalisation"></textarea>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="medecin_referent" class="form-label">Médecin référent *</label>
+                            <input type="text" class="form-control" id="medecin_referent" name="medecin_referent" required placeholder="Nom du médecin référent">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="d-flex justify-content-end">
+                    <button type="submit" class="btn btn-primary">Créer l'hospitalisation</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Définir la date d'aujourd'hui par défaut
+    document.getElementById('date_entree').valueAsDate = new Date();
+</script>
+{% endblock %}

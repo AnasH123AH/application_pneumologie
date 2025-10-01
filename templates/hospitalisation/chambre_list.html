@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Gestion des Chambres{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Gestion des Chambres</h2>
+        <a href="{% url 'hospitalisation:chambre_create' %}" class="btn btn-primary">
+            Nouvelle Chambre
+        </a>
+    </div>
+    
+    <div class="row">
+        {% for chambre in chambres %}
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between">
+                    <h5>Chambre {{ chambre.numero }}</h5>
+                    <span class="badge bg-info">{{ chambre.type }}</span>
+                </div>
+                <div class="card-body">
+                    <p><strong>Capacité :</strong> {{ chambre.capacite }} lits</p>
+                    <p><strong>Lits occupés :</strong> {{ chambre.lits_occupes_count }}/{{ chambre.capacite }}</p>
+                    <p><strong>État des lits :</strong></p>
+                    <table>
+                        <tr>
+                            <td>Total</td>
+                            <td>{{ chambre.lit_set.count }} / {{ chambre.capacite }}</td>
+                        </tr>
+                        <tr>
+                            <td>Occupés</td>
+                            <td>{{ chambre.lits_occupes_count }}</td>
+                        </tr>
+                        <tr>
+                            <td>Libres</td>
+                            <td>{{ chambre.lits_libres_count }}</td>
+                        </tr>
+                        <tr>
+                            <td>En maintenance</td>
+                            <td>{{ chambre.lits_maintenance_count }}</td>
+                        </tr>
+                    </table>
+                    <div class="d-flex justify-content-between">
+                        <a href="{% url 'hospitalisation:chambre_detail' chambre.pk %}" class="btn btn-sm btn-info">Voir détails</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info text-center">
+                Aucune chambre trouvée. <a href="{% url 'hospitalisation:chambre_create' %}">Créer la première chambre</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

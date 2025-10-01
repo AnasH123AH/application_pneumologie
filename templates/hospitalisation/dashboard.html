@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard Hospitalisation{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Dashboard Hospitalisation</h2>
+    
+    <!-- Statistiques -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card text-white bg-primary">
+                <div class="card-body">
+                    <h5 class="card-title">Hospitalisations Actives</h5>
+                    <h3>{{ hospitalisations_actives }}</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-success">
+                <div class="card-body">
+                    <h5 class="card-title">Lits Libres</h5>
+                    <h3>{{ lits_libres }}</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-warning">
+                <div class="card-body">
+                    <h5 class="card-title">Lits Occupés</h5>
+                    <h3>{{ lits_occupes }}</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-info">
+                <div class="card-body">
+                    <h5 class="card-title">Total Chambres</h5>
+                    <h3>{{ total_chambres }}</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Actions rapides -->
+    <div class="row">
+        <div class="col-md-12">
+            <h4>Actions Rapides</h4>
+            <div class="btn-group" role="group">
+                <a href="{% url 'hospitalisation:hospitalisation_create' %}" class="btn btn-primary">
+                    Nouvelle Hospitalisation
+                </a>
+                <a href="{% url 'hospitalisation:hospitalisation_list' %}" class="btn btn-secondary">
+                    Liste des Hospitalisations
+                </a>
+                <a href="{% url 'hospitalisation:chambre_list' %}" class="btn btn-info">
+                    Gestion des Chambres
+                </a>
+                <a href="{% url 'hospitalisation:lit_list' %}" class="btn btn-success">
+                    Gestion des Lits
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

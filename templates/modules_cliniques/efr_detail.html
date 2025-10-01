@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Détail EFR{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Détail de l'EFR</h2>
+        <div>
+            <a href="{% url 'modules_cliniques:efr_list' %}" class="btn btn-secondary btn-sm">Retour à la liste</a>
+            <a href="{% url 'modules_cliniques:efr_update' efr.pk %}" class="btn btn-warning btn-sm">Modifier</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h5>EFR du {{ efr.date }} pour {{ efr.patient }}</h5>
+        </div>
+        <div class="card-body">
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item px-0">
+                    <strong>Patient :</strong> <a href="{% url 'patients:patient_detail' efr.patient.pk %}">{{ efr.patient }}</a>
+                </li>
+                <li class="list-group-item px-0">
+                    <strong>Date :</strong> {{ efr.date }}
+                </li>
+                <li class="list-group-item px-0">
+                    <strong>Résultats :</strong>
+                    <p class="card-text" style="white-space: pre-wrap;">{{ efr.resultats|default:"Non spécifié" }}</p>
+                </li>
+                <li class="list-group-item px-0">
+                    <strong>Interprétation :</strong>
+                    <p class="card-text" style="white-space: pre-wrap;">{{ efr.interpretation|default:"Non spécifié" }}</p>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

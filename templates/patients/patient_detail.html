@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Détail du patient{% endblock %}
+{% block content %}
+<div class="container-sm mt-4">
+    <h2>Détail du patient</h2>
+    <table class="table table-sm table-bordered w-50">
+        <tr><th>Nom</th><td>{{ patient.nom }}</td></tr>
+        <tr><th>Prénom</th><td>{{ patient.prenom }}</td></tr>
+        <tr><th>Date de naissance</th><td>{{ patient.date_naissance }}</td></tr>
+        <tr><th>Sexe</th><td>{{ patient.sexe }}</td></tr>
+        <tr><th>Numéro dossier</th><td>{{ patient.numero_dossier }}</td></tr>
+        <tr><th>Contact</th><td>{{ patient.contact }}</td></tr>
+        <tr><th>Adresse</th><td>{{ patient.adresse }}</td></tr>
+    </table>
+    <a href="{% url 'patients:patient_update' patient.pk %}" class="btn btn-warning btn-sm">Modifier</a>
+    <a href="{% url 'patients:patient_delete' patient.pk %}" class="btn btn-danger btn-sm">Supprimer</a>
+    <a href="{% url 'patients:patient_list' %}" class="btn btn-secondary btn-sm">Retour à la liste</a>
+</div>
+{% endblock %}

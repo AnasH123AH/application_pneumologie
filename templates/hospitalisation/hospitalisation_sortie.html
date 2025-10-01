@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Sortie d'Hospitalisation{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Enregistrer la Sortie</h2>
+        <a href="{% url 'hospitalisation:hospitalisation_detail' hospitalisation.pk %}" class="btn btn-secondary">Annuler</a>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <h5>Hospitalisation de {{ hospitalisation.patient }}</h5>
+        </div>
+        <div class="card-body">
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <p><strong>Patient :</strong> {{ hospitalisation.patient }}</p>
+                    <p><strong>Date d'entrée :</strong> {{ hospitalisation.date_entree }}</p>
+                    <p><strong>Lit :</strong> {{ hospitalisation.lit }}</p>
+                </div>
+                <div class="col-md-6">
+                    <p><strong>Motif :</strong> {{ hospitalisation.motif }}</p>
+                    <p><strong>Médecin référent :</strong> {{ hospitalisation.medecin_referent }}</p>
+                </div>
+            </div>
+            
+            <hr>
+            
+            <form method="post">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="date_sortie" class="form-label">Date de sortie *</label>
+                    <input type="date" class="form-control" id="date_sortie" name="date_sortie" required>
+                </div>
+                
+                <div class="alert alert-info">
+                    <strong>Note :</strong> L'enregistrement de la sortie libérera automatiquement le lit {{ hospitalisation.lit.numero }}.
+                </div>
+                
+                <div class="d-flex justify-content-end">
+                    <button type="submit" class="btn btn-warning">Enregistrer la sortie</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Définir la date d'aujourd'hui par défaut
+    document.getElementById('date_sortie').valueAsDate = new Date();
+</script>
+{% endblock %}

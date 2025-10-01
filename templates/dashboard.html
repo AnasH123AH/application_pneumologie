@@ -1,0 +1,272 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+
+{% block head %}
+{{ block.super }}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% load static %}
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- En-tête -->
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Tableau de bord</h1>
+    </div>
+
+    <!-- Filtres -->
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">Filtres</h6>
+        </div>
+        <div class="card-body">
+            <form method="get" class="d-flex flex-wrap align-items-end gap-2">
+                <!-- Filtre par période -->
+                <div class="form-group me-3 mb-2">
+                    <label for="periode" class="me-2 mb-0 small">Période</label>
+                    <select name="periode" id="periode" class="form-control form-control-sm w-auto" style="min-width: 140px;">
+                        <option value="1mois" {% if filtre_periode == '1mois' %}selected{% endif %}>1 mois</option>
+                        <option value="3mois" {% if filtre_periode == '3mois' %}selected{% endif %}>3 mois</option>
+                        <option value="6mois" {% if not filtre_periode or filtre_periode == '6mois' %}selected{% endif %}>6 mois</option>
+                        <option value="annee" {% if filtre_periode == 'annee' %}selected{% endif %}>Année en cours</option>
+                    </select>
+                </div>
+
+                <!-- Filtre par médecin -->
+                <div class="form-group me-3 mb-2">
+                    <label for="medecin" class="me-2 mb-0 small">Médecin</label>
+                    <select name="medecin" id="medecin" class="form-control form-control-sm w-auto" style="min-width: 180px;">
+                        <option value="">Tous les médecins</option>
+                        {% for med in medecins %}
+                            <option value="{{ med }}" {% if filtre_medecin == med %}selected{% endif %}>
+                                {{ med }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- Filtre par statut -->
+                <div class="form-group me-3 mb-2">
+                    <label for="statut" class="me-2 mb-0 small">Statut</label>
+                    <select name="statut" id="statut" class="form-control form-control-sm w-auto" style="min-width: 140px;">
+                        <option value="tous" {% if filtre_statut == 'tous' %}selected{% endif %}>Tous</option>
+                        <option value="en_cours" {% if filtre_statut == 'en_cours' %}selected{% endif %}>En cours</option>
+                        <option value="sortis" {% if filtre_statut == 'sortis' %}selected{% endif %}>Sortis</option>
+                    </select>
+                </div>
+
+                <!-- Boutons -->
+                <button type="submit" class="btn btn-primary btn-sm mb-2 me-2">
+                    <i class="fas fa-filter"></i> Appliquer
+                </button>
+                <a href="{% url 'home' %}" class="btn btn-secondary btn-sm mb-2">
+                    <i class="fas fa-sync-alt"></i> Réinitialiser
+                </a>
+            </form>
+        </div>
+    </div>
+
+    <!-- Indicateurs Clés -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card text-white bg-primary shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Patients</h5>
+                    <h3>{{ total_patients }}</h3>
+                    <p class="card-text">Nombre total de patients enregistrés</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-white bg-warning shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Hospitalisations Actives</h5>
+                    <h3>{{ hospitalisations_actives }}</h3>
+                    <p class="card-text">Patients actuellement hospitalisés</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-white bg-success shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Lits Disponibles</h5>
+                    <h3>{{ lits_disponibles }} / {{ total_lits }}</h3>
+                    <p class="card-text">Nombre de lits libres</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Accès Rapides -->
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4>Accès Rapides</h4>
+                </div>
+                <div class="card-body">
+                    <a href="{% url 'patients:patient_create' %}" class="btn btn-primary btn-sm">Ajouter un Patient</a>
+                    <a href="{% url 'hospitalisation:hospitalisation_create' %}" class="btn btn-success btn-sm">Nouvelle Hospitalisation</a>
+                    <a href="{% url 'modules_cliniques:consultation_create' %}" class="btn btn-info btn-sm">Nouvelle Consultation</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Graphiques -->
+    <div class="row mt-4">
+        <!-- Graphique 1 : Répartition des patients par sexe -->
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Répartition par Sexe</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="genderChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Graphique 2 : Occupation des lits -->
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">Occupation des Lits</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="bedOccupancyChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Graphique 3 : Hospitalisations par mois -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">Hospitalisations des 6 Derniers Mois</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="monthlyAdmissionsChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Script pour les graphiques -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Graphique 1 : Répartition par sexe
+    const genderCtx = document.getElementById('genderChart');
+    if (genderCtx) {
+        const maleCount = parseInt('{{ male_patients|default:0 }}');
+        const femaleCount = parseInt('{{ female_patients|default:0 }}');
+        
+        new Chart(genderCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Hommes', 'Femmes'],
+                datasets: [{
+                    data: [maleCount, femaleCount],
+                    backgroundColor: ['#4e73df', '#e74a3b'],
+                    hoverBackgroundColor: ['#2e59d9', '#be2617'],
+                    hoverBorderColor: 'rgba(234, 236, 244, 1)'
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+    }
+
+    // Graphique 2 : Occupation des lits
+    const bedCtx = document.getElementById('bedOccupancyChart');
+    if (bedCtx) {
+        const occupiedBeds = parseInt('{{ hospitalisations_actives|default:0 }}');
+        const availableBeds = parseInt('{{ lits_disponibles|default:0 }}');
+        
+        new Chart(bedCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Occupés', 'Disponibles'],
+                datasets: [{
+                    label: 'Lits',
+                    data: [occupiedBeds, availableBeds],
+                    backgroundColor: ['#1cc88a', '#36b9cc'],
+                    hoverBackgroundColor: ['#169b6b', '#2c9faf']
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            stepSize: 1
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        });
+    }
+
+    // Graphique 3 : Hospitalisations par mois
+    const monthlyCtx = document.getElementById('monthlyAdmissionsChart');
+    if (monthlyCtx) {
+        const monthlyLabels = JSON.parse('{{ monthly_labels|escapejs|safe|default:"[]" }}');
+        const monthlyData = JSON.parse('{{ monthly_data|escapejs|safe|default:"[]" }}');
+        
+        new Chart(monthlyCtx, {
+            type: 'line',
+            data: {
+                labels: monthlyLabels,
+                datasets: [{
+                    label: 'Nombre d\'hospitalisations',
+                    data: monthlyData,
+                    backgroundColor: 'rgba(78, 115, 223, 0.05)',
+                    borderColor: '#4e73df',
+                    pointBackgroundColor: '#4e73df',
+                    pointBorderColor: '#4e73df',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: '#4e73df',
+                    pointHoverRadius: 5,
+                    pointHitRadius: 10,
+                    pointBorderWidth: 2,
+                    tension: 0.3,
+                    fill: true
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            stepSize: 1
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        });
+    }
+});
+</script>
+</script>
+{% endblock %}

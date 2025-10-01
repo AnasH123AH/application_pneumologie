@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% block title %}Détail Hospitalisation{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Détail de l'Hospitalisation</h2>
+        <div>
+            <a href="{% url 'hospitalisation:hospitalisation_list' %}" class="btn btn-secondary">Retour à la liste</a>
+            {% if not hospitalisation.date_sortie %}
+                <a href="{% url 'hospitalisation:hospitalisation_sortie' hospitalisation.pk %}" class="btn btn-warning">Enregistrer la sortie</a>
+            {% endif %}
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Informations de l'Hospitalisation</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Patient :</strong> {{ hospitalisation.patient }}</p>
+                            <p><strong>Date d'entrée :</strong> {{ hospitalisation.date_entree }}</p>
+                            <p><strong>Motif :</strong> {{ hospitalisation.motif }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Lit :</strong> {{ hospitalisation.lit }}</p>
+                            <p><strong>Date de sortie :</strong> 
+                                {% if hospitalisation.date_sortie %}
+                                    {{ hospitalisation.date_sortie }}
+                                {% else %}
+                                    <span class="badge bg-warning">En cours</span>
+                                {% endif %}
+                            </p>
+                            <p><strong>Médecin référent :</strong> {{ hospitalisation.medecin_referent }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Statut</h5>
+                </div>
+                <div class="card-body text-center">
+                    {% if hospitalisation.date_sortie %}
+                        <span class="badge bg-success fs-6">Hospitalisation Terminée</span>
+                        <p class="mt-2">Durée : 
+                            {% with hospitalisation.date_sortie|timeuntil:hospitalisation.date_entree as duree %}
+                                {{ duree }}
+                            {% endwith %}
+                        </p>
+                    {% else %}
+                        <span class="badge bg-primary fs-6">Hospitalisation Active</span>
+                        <p class="mt-2">Depuis : 
+                            {% with hospitalisation.date_entree|timesince as duree %}
+                                {{ duree }}
+                            {% endwith %}
+                        </p>
+                    {% endif %}
+                </div>
+            </div>
+            
+            {% if hospitalisation.lit %}
+            <div class="card mt-3">
+                <div class="card-header">
+                    <h5>Informations du Lit</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Chambre :</strong> {{ hospitalisation.lit.chambre.numero }}</p>
+                    <p><strong>Type :</strong> {{ hospitalisation.lit.chambre.type }}</p>
+                    <p><strong>Lit :</strong> {{ hospitalisation.lit.numero }}</p>
+                    <p><strong>État :</strong> 
+                        <span class="badge bg-{% if hospitalisation.lit.etat == 'libre' %}success{% elif hospitalisation.lit.etat == 'occupe' %}warning{% else %}danger{% endif %}">
+                            {{ hospitalisation.lit.get_etat_display }}
+                        </span>
+                    </p>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

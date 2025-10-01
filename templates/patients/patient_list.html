@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Liste des patients{% endblock %}
+{% block content %}
+<div class="container-sm mt-4">
+    <h2 class="mb-3">Liste des patients</h2>
+    <a href="{% url 'patients:patient_create' %}" class="btn btn-primary btn-sm mb-3">Ajouter un patient</a>
+    <table class="table table-sm table-bordered table-hover">
+        <thead class="table-light">
+            <tr>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Date de naissance</th>
+                <th>Sexe</th>
+                <th>Numéro dossier</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for patient in patients %}
+            <tr>
+                <td>{{ patient.nom }}</td>
+                <td>{{ patient.prenom }}</td>
+                <td>{{ patient.date_naissance }}</td>
+                <td>{{ patient.sexe }}</td>
+                <td>{{ patient.numero_dossier }}</td>
+                <td>
+                    <a href="{% url 'patients:patient_detail' patient.pk %}" class="btn btn-info btn-sm">Détail</a>
+                    <a href="{% url 'patients:patient_update' patient.pk %}" class="btn btn-warning btn-sm">Modifier</a>
+                    <a href="{% url 'patients:patient_delete' patient.pk %}" class="btn btn-danger btn-sm">Supprimer</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="6">Aucun patient enregistré.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

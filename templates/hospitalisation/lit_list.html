@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}Gestion des Lits{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Gestion des Lits</h2>
+        <a href="{% url 'hospitalisation:lit_create' %}" class="btn btn-primary">
+            Nouveau Lit
+        </a>
+    </div>
+    
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Numéro</th>
+                    <th>Chambre</th>
+                    <th>Type de chambre</th>
+                    <th>État</th>
+                    <th>Patient actuel</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for lit in lits %}
+                <tr>
+                    <td>{{ lit.numero }}</td>
+                    <td>{{ lit.chambre.numero }}</td>
+                    <td>{{ lit.chambre.type }}</td>
+                    <td>
+                        <span class="badge bg-{% if lit.etat == 'libre' %}success{% elif lit.etat == 'occupe' %}warning{% else %}danger{% endif %}">
+                            {{ lit.get_etat_display }}
+                        </span>
+                    </td>
+                    <td>
+                        {% with hospitalisation_active=lit.get_current_hospitalisation %}
+                            {% if hospitalisation_active %}
+                                <a href="{% url 'patients:patient_detail' hospitalisation_active.patient.pk %}">{{ hospitalisation_active.patient }}</a>
+                            {% else %}
+                                <span class="text-muted">--</span>
+                            {% endif %}
+                        {% endwith %}
+                    </td>
+                    <td>
+                        <a href="{% url 'hospitalisation:lit_change_etat' lit.pk %}" class="btn btn-sm btn-outline-primary">
+                            Changer état
+                        </a>
+                        <a href="{% url 'hospitalisation:chambre_detail' lit.chambre.pk %}" class="btn btn-sm btn-outline-info">
+                            Voir chambre
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center">
+                        Aucun lit trouvé. <a href="{% url 'hospitalisation:lit_create' %}">Créer le premier lit</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}{% if user_obj %}Modifier{% else %}Ajouter{% endif %} un Utilisateur{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>{% if user_obj %}Modifier l'Utilisateur : {{ user_obj.username }}{% else %}Ajouter un nouvel Utilisateur{% endif %}</h2>
+
+    <div class="card">
+        <div class="card-body">
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn btn-primary btn-sm">Enregistrer</button>
+                <a href="{% url 'administration:user_list' %}" class="btn btn-secondary btn-sm">Annuler</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

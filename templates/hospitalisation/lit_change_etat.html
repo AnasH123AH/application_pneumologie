@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Changer État du Lit{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Changer l'État du Lit {{ lit.numero }}</h2>
+        <a href="{% url 'hospitalisation:chambre_detail' lit.chambre.pk %}" class="btn btn-secondary">Retour à la chambre</a>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <h5>Lit {{ lit.numero }} - Chambre {{ lit.chambre.numero }}</h5>
+        </div>
+        <div class="card-body">
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <p><strong>Chambre :</strong> {{ lit.chambre.numero }} ({{ lit.chambre.type }})</p>
+                    <p><strong>État actuel :</strong> 
+                        <span class="badge bg-{% if lit.etat == 'libre' %}success{% elif lit.etat == 'occupe' %}warning{% else %}danger{% endif %}">
+                            {{ lit.get_etat_display }}
+                        </span>
+                    </p>
+                </div>
+            </div>
+            
+            <hr>
+            
+            <form method="post">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="etat" class="form-label">Nouvel état *</label>
+                    <select class="form-select" id="etat" name="etat" required>
+                        <option value="libre" {% if lit.etat == 'libre' %}selected{% endif %}>Libre</option>
+                        <option value="occupe" {% if lit.etat == 'occupe' %}selected{% endif %}>Occupé</option>
+                        <option value="maintenance" {% if lit.etat == 'maintenance' %}selected{% endif %}>En maintenance</option>
+                    </select>
+                </div>
+                
+                {% if lit.etat == 'occupe' %}
+                <div class="alert alert-warning">
+                    <strong>Attention :</strong> Ce lit est actuellement occupé. Changer son état pourrait affecter l'hospitalisation en cours.
+                </div>
+                {% endif %}
+                
+                <div class="d-flex justify-content-end">
+                    <button type="submit" class="btn btn-primary">Mettre à jour l'état</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

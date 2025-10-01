@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}Liste des Hospitalisations{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Liste des Hospitalisations</h2>
+        <a href="{% url 'hospitalisation:hospitalisation_create' %}" class="btn btn-primary btn-sm">
+            Nouvelle Hospitalisation
+        </a>
+    </div>
+    
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Patient</th>
+                    <th>Lit</th>
+                    <th>Date d'entrée</th>
+                    <th>Date de sortie</th>
+                    <th>Motif</th>
+                    <th>Médecin référent</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for hospitalisation in hospitalisations %}
+                <tr>
+                    <td>{{ hospitalisation.patient }}</td>
+                    <td>{{ hospitalisation.lit }}</td>
+                    <td>{{ hospitalisation.date_entree }}</td>
+                    <td>
+                        {% if hospitalisation.date_sortie %}
+                            {{ hospitalisation.date_sortie }}
+                        {% else %}
+                            <span class="badge bg-warning">En cours</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ hospitalisation.motif }}</td>
+                    <td>{{ hospitalisation.medecin_referent }}</td>
+                    <td>
+                        {% if hospitalisation.date_sortie %}
+                            <span class="badge bg-success">Terminée</span>
+                        {% else %}
+                            <span class="badge bg-primary">Active</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="{% url 'hospitalisation:hospitalisation_detail' hospitalisation.pk %}" class="btn btn-sm btn-info">Voir</a>
+                        {% if not hospitalisation.date_sortie %}
+                            <a href="{% url 'hospitalisation:hospitalisation_sortie' hospitalisation.pk %}" class="btn btn-sm btn-warning">Sortie</a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="8" class="text-center">Aucune hospitalisation trouvée</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

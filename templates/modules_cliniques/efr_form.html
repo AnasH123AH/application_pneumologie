@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block title %}{% if form.instance.pk %}Modifier{% else %}Nouveau{% endif %} EFR{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>{% if form.instance.pk %}Modifier l'{% else %}Nouveau{% endif %}EFR</h2>
+
+    <div class="card">
+        <div class="card-body">
+            <form method="post" novalidate>
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="alert alert-danger">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="{{ form.patient.id_for_label }}" class="form-label">{{ form.patient.label }}</label>
+                        {{ form.patient }}
+                        {% if form.patient.errors %}<div class="invalid-feedback d-block">{{ form.patient.errors|first }}</div>{% endif %}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="{{ form.date.id_for_label }}" class="form-label">{{ form.date.label }}</label>
+                        {{ form.date }}
+                        {% if form.date.errors %}<div class="invalid-feedback d-block">{{ form.date.errors|first }}</div>{% endif %}
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="{{ form.resultats.id_for_label }}" class="form-label">{{ form.resultats.label }}</label>
+                    {{ form.resultats }}
+                    {% if form.resultats.errors %}<div class="invalid-feedback d-block">{{ form.resultats.errors|first }}</div>{% endif %}
+                </div>
+
+                <div class="mb-3">
+                    <label for="{{ form.interpretation.id_for_label }}" class="form-label">{{ form.interpretation.label }}</label>
+                    {{ form.interpretation }}
+                    {% if form.interpretation.errors %}<div class="invalid-feedback d-block">{{ form.interpretation.errors|first }}</div>{% endif %}
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-sm">Enregistrer</button>
+                <a href="{% if form.instance.pk %}{% url 'modules_cliniques:efr_detail' form.instance.pk %}{% else %}{% url 'modules_cliniques:efr_list' %}{% endif %}" class="btn btn-secondary btn-sm">Annuler</a>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const dateInput = document.getElementById('{{ form.date.id_for_label }}');
+        // Initialize date to today if it's a new record and the field is empty
+        if (dateInput && !dateInput.value) {
+            const today = new Date();
+            const year = today.getFullYear();
+            const month = (today.getMonth() + 1).toString().padStart(2, '0');
+            const day = today.getDate().toString().padStart(2, '0');
+            dateInput.value = `${year}-${month}-${day}`;
+        }
+    });
+</script>
+{% endblock %}
+{% endblock %}

@@ -1,0 +1,59 @@
+[
+    {
+        "model": "hospitalisation.chambre",
+        "pk": 1,
+        "fields": {
+            "numero": "101",
+            "type": "Individuelle",
+            "capacite": 1
+        }
+    },
+    {
+        "model": "hospitalisation.chambre",
+        "pk": 2,
+        "fields": {
+            "numero": "102",
+            "type": "Double",
+            "capacite": 2
+        }
+    },
+    {
+        "model": "hospitalisation.lit",
+        "pk": 1,
+        "fields": {
+            "chambre": 1,
+            "numero": "101-A",
+            "etat": "libre"
+        }
+    },
+    {
+        "model": "hospitalisation.lit",
+        "pk": 2,
+        "fields": {
+            "chambre": 2,
+            "numero": "102-A",
+            "etat": "occupe"
+        }
+    },
+    {
+        "model": "hospitalisation.lit",
+        "pk": 3,
+        "fields": {
+            "chambre": 2,
+            "numero": "102-B",
+            "etat": "libre"
+        }
+    },
+    {
+        "model": "hospitalisation.hospitalisation",
+        "pk": 1,
+        "fields": {
+            "patient": 2,
+            "lit": 2,
+            "date_entree": "2025-07-20",
+            "date_sortie": null,
+            "motif": "Insuffisance respiratoire aiguë",
+            "medecin_referent": "Dr. Alain Dupont"
+        }
+    }
+]

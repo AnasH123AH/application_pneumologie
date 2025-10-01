@@ -1,0 +1,24 @@
+[
+    {
+        "model": "modules_cliniques.consultation",
+        "pk": 1,
+        "fields": {
+            "patient": 2,
+            "date": "2025-07-10",
+            "motif": "Suivi annuel asthme",
+            "diagnostic": "Asthme bien contrôlé",
+            "medecin": "Dr. Alain Dupont",
+            "compte_rendu": "Examen clinique normal. EFR stable. Poursuite du traitement de fond."
+        }
+    },
+    {
+        "model": "modules_cliniques.efr",
+        "pk": 1,
+        "fields": {
+            "patient": 1,
+            "date": "2025-07-21",
+            "resultats": "CVF: 3.5L (90% pred), VEMS: 2.8L (88% pred), Rapport VEMS/CVF: 0.80",
+            "interpretation": "Fonction respiratoire dans les limites de la normale."
+        }
+    }
+]

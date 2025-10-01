@@ -1,0 +1,22 @@
+[
+  {
+    "model": "administration.personnel",
+    "pk": 1,
+    "fields": {
+      "nom": "Dupont",
+      "prenom": "Alain",
+      "fonction": "Médecin Pneumologue",
+      "service": "Pneumologie"
+    }
+  },
+  {
+    "model": "administration.personnel",
+    "pk": 2,
+    "fields": {
+      "nom": "Durand",
+      "prenom": "Martine",
+      "fonction": "Infirmière en Chef",
+      "service": "Pneumologie"
+    }
+  }
+]

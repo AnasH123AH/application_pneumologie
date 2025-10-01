@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard Clinique{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Dashboard des Modules Cliniques</h2>
+    <p>Ce tableau de bord centralise les informations et accès rapides pour les différents modules cliniques.</p>
+
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card text-white bg-info">
+                <div class="card-body">
+                    <h5 class="card-title">Consultations</h5>
+                    <h3>{{ total_consultations }}</h3>
+                    <a href="{% url 'modules_cliniques:consultation_list' %}" class="btn btn-light btn-sm">Gérer</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-white bg-primary">
+                <div class="card-body">
+                    <h5 class="card-title">Dossiers d'Oncologie</h5>
+                    <h3>{{ total_oncologie }}</h3>
+                    <a href="{% url 'modules_cliniques:oncologie_list' %}" class="btn btn-light btn-sm">Gérer</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-white bg-success">
+                <div class="card-body">
+                    <h5 class="card-title">Examens EFR</h5>
+                    <h3>{{ total_efr }}</h3>
+                    <a href="{% url 'modules_cliniques:efr_list' %}" class="btn btn-light btn-sm">Gérer</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-white bg-danger">
+                <div class="card-body">
+                    <h5 class="card-title">Urgences</h5>
+                    <h3>{{ total_urgences }}</h3>
+                    <a href="{% url 'modules_cliniques:urgence_list' %}" class="btn btn-light btn-sm">Gérer</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h4>Accès Rapides</h4>
+    <div class="btn-group">
+        <a href="{% url 'modules_cliniques:consultation_create' %}" class="btn btn-primary btn-sm">Nouvelle Consultation</a>
+        <a href="{% url 'modules_cliniques:efr_create' %}" class="btn btn-success btn-sm">Nouvel EFR</a>
+        <a href="{% url 'modules_cliniques:oncologie_create' %}" class="btn btn-warning btn-sm">Nouveau Dossier Onco</a>
+        <a href="{% url 'modules_cliniques:urgence_create' %}" class="btn btn-danger btn-sm">Nouveau Cas d'Urgence</a>
+    </div>
+</div>
+{% endblock %}
